@@ -552,7 +552,7 @@
     <confluent.version>7.6.0</confluent.version>
     <gcp.java.sdk.version>26.34.0</gcp.java.sdk.version>
     <hamcrest.version>2.2</hamcrest.version>
-    <jackson.version>2.21.4</jackson.version>
+    <jackson.version>2.21.9</jackson.version>
     <jedis.version>4.4.7</jedis.version>
     <jersey.version>3.1.5</jersey.version>
     <jinjava.version>2.7.6</jinjava.version>
@@ -572,7 +572,11 @@
     <jetty.version>9.4.58.v20250814</jetty.version>
     <nimbus-jose-jwt.version>9.37.4</nimbus-jose-jwt.version>
     <jose4j.version>0.9.7</jose4j.version>
-    <lz4-java.version>1.8.1</lz4-java.version>
+    <lz4-java.version>1.12.0</lz4-java.version>
+    <bc-fips.version>1.0.2.7</bc-fips.version>
+    <snappy-java.version>1.1.10.9</snappy-java.version>
+    <guava.version>33.7.2-jre</guava.version>
+    <grpc.version>1.75.0</grpc.version>
     <scala-library.version>2.13.9</scala-library.version>
   </properties>
 
@@ -648,6 +652,16 @@
       <groupId>org.apache.kafka</groupId>
       <artifactId>kafka-clients</artifactId>
       <version>${confluent-ce.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.lz4</groupId>
+          <artifactId>lz4-java</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>at.yawk.lz4</groupId>
+      <artifactId>lz4-java</artifactId>
     </dependency>
     <dependency>
       <groupId>org.apache.kafka</groupId>
@@ -833,7 +847,30 @@
         <version>${jose4j.version}</version>
       </dependency>
       <dependency>
-        <groupId>org.lz4</groupId>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bc-fips</artifactId>
+        <version>${bc-fips.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.xerial.snappy</groupId>
+        <artifactId>snappy-java</artifactId>
+        <version>${snappy-java.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${guava.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.grpc</groupId>
+        <artifactId>grpc-bom</artifactId>
+        <version>${grpc.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- org.lz4:lz4-java has no patched release; the maintained fork replaces it -->
+      <dependency>
+        <groupId>at.yawk.lz4</groupId>
         <artifactId>lz4-java</artifactId>
         <version>${lz4-java.version}</version>
       </dependency>

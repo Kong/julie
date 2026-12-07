@@ -18,4 +18,7 @@ COPY target/julie-ops.jar /usr/local/julie-ops/bin
 COPY src/main/scripts/julie-ops-cli.sh /usr/local/julie-ops
 RUN chmod 755 /usr/local/julie-ops/julie-ops-cli.sh
 
+# uid/gid 1000 (ubuntu) ships in the base image; matches runAsUser/runAsGroup 1000 in k8s
+USER 1000:1000
+
 ENTRYPOINT ["julie-ops-cli.sh"]
