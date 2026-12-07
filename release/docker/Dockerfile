@@ -16,6 +16,9 @@ RUN apt-get update \
 RUN mkdir -p /usr/local/julie-ops/bin && chmod 755 /usr/local/julie-ops
 COPY target/julie-ops.jar /usr/local/julie-ops/bin
 COPY src/main/scripts/julie-ops-cli.sh /usr/local/julie-ops
-RUN chmod 755 /usr/local/julie-ops/julie-ops-cli.sh
+RUN chmod 755 /usr/local/julie-ops/julie-ops-cli.sh \
+	&& useradd --system --create-home --uid 10001 julie
+
+USER julie
 
 ENTRYPOINT ["julie-ops-cli.sh"]
