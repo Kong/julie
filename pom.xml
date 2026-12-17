@@ -548,14 +548,14 @@
     <avro.version>1.11.4</avro.version>
     <aws.java.sdk.version>2.25.6</aws.java.sdk.version>
     <commons.version>1.11.0</commons.version>
-    <confluent-ce.version>7.6.0-ce</confluent-ce.version>
-    <confluent.version>7.6.0</confluent.version>
+    <confluent-ce.version>7.6.15-ce</confluent-ce.version>
+    <confluent.version>7.6.15</confluent.version>
     <gcp.java.sdk.version>26.34.0</gcp.java.sdk.version>
     <hamcrest.version>2.2</hamcrest.version>
     <jackson.version>2.21.9</jackson.version>
     <jedis.version>4.4.7</jedis.version>
     <jersey.version>3.1.5</jersey.version>
-    <jinjava.version>2.7.6</jinjava.version>
+    <jinjava.version>2.8.5</jinjava.version>
     <junit.version>4.13.2</junit.version>
     <ksqldb.client.version>7.0.0</ksqldb.client.version>
     <ksqldb.version>0.27.1</ksqldb.version>
@@ -569,13 +569,13 @@
     <!-- CVE remediation overrides for transitive deps pulled in via Confluent/GCP/vertx -->
     <netty.version>4.1.138.Final</netty.version>
     <protobuf.version>3.25.9</protobuf.version>
-    <jetty.version>9.4.58.v20250814</jetty.version>
     <nimbus-jose-jwt.version>9.37.4</nimbus-jose-jwt.version>
     <jose4j.version>0.9.7</jose4j.version>
     <lz4-java.version>1.12.0</lz4-java.version>
     <bc-fips.version>1.0.2.7</bc-fips.version>
     <snappy-java.version>1.1.10.9</snappy-java.version>
     <guava.version>33.7.2-jre</guava.version>
+    <commons-io.version>2.18.0</commons-io.version>
     <grpc.version>1.75.0</grpc.version>
     <scala-library.version>2.13.9</scala-library.version>
   </properties>
@@ -673,6 +673,14 @@
       <groupId>io.confluent</groupId>
       <artifactId>kafka-client-plugins</artifactId>
       <version>${confluent-ce.version}</version>
+      <exclusions>
+        <!-- Unused at runtime (no class references it). Confluent 7.x declares jetty-client 9.4.65,
+             which is not published, and every published 9.4.x is affected by CVE-2026-2332. -->
+        <exclusion>
+          <groupId>org.eclipse.jetty</groupId>
+          <artifactId>jetty-client</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>io.confluent.ksql</groupId>
@@ -822,21 +830,6 @@
         <version>${protobuf.version}</version>
       </dependency>
       <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-http</artifactId>
-        <version>${jetty.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-client</artifactId>
-        <version>${jetty.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-io</artifactId>
-        <version>${jetty.version}</version>
-      </dependency>
-      <dependency>
         <groupId>com.nimbusds</groupId>
         <artifactId>nimbus-jose-jwt</artifactId>
         <version>${nimbus-jose-jwt.version}</version>
@@ -860,6 +853,11 @@
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
         <version>${guava.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>${commons-io.version}</version>
       </dependency>
       <dependency>
         <groupId>io.grpc</groupId>
